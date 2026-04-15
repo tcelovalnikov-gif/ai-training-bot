@@ -30,7 +30,7 @@ class TrainingService:
 
         if ai_turn.latest_answer_evaluated and current.phase == "testing" and current.current_question:
             updated.questions_answered += 1
-            if ai_turn.answer_is_correct:
+            if ai_turn.answer_is_correct and updated.correct_answers < updated.total_questions:
                 updated.correct_answers += 1
 
         if ai_turn.answer_feedback is not None:
